@@ -1,0 +1,126 @@
+{{define "content"}}
+<div class="min-h-screen pt-nav">
+
+  <section class="section bg-gradient-dark">
+    <div class="container text-center fade-in-up">
+      <h1>Book a <span class="text-red">Session</span></h1>
+      <p class="hero__sub mx-auto" style="max-width:42rem">
+        Schedule your training session with one of our expert coaches
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-black">
+    <div class="container" style="max-width:48rem">
+      <div class="card card--dark card--padded fade-in-up">
+        <h2 class="card__title mb-6">Session Details</h2>
+        <form id="bookingForm" class="form-stack" novalidate>
+
+          <div class="booking-row">
+            <div class="form-group">
+              <label for="bName" class="form-label">Full Name *</label>
+              <input id="bName" name="name" type="text" class="form-input" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="bEmail" class="form-label">Email Address *</label>
+              <input id="bEmail" name="email" type="email" class="form-input" placeholder="john@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bService" class="form-label">Service *</label>
+            <select id="bService" name="service" class="form-input form-select" required>
+              <option value="">Select a service</option>
+              <option value="personal-training">Personal Training</option>
+              <option value="group-class">Group Class</option>
+              <option value="nutrition-coaching">Nutrition Coaching</option>
+              <option value="assessment">Fitness Assessment</option>
+              <option value="massage">Massage Therapy</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bTrainer" class="form-label">Preferred Trainer</label>
+            <select id="bTrainer" name="trainer" class="form-input form-select">
+              <option value="">No preference</option>
+              <option value="marcus">Marcus "The Beast" Johnson</option>
+              <option value="sarah">Sarah Williams</option>
+              <option value="emily">Dr. Emily Chen</option>
+              <option value="jake">Jake "Iron" Rodriguez</option>
+              <option value="amanda">Amanda Brooks</option>
+            </select>
+          </div>
+
+          <div class="booking-row">
+            <div class="form-group">
+              <label for="bDate" class="form-label">Preferred Date *</label>
+              <input id="bDate" name="date" type="date" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="bTime" class="form-label">Preferred Time *</label>
+              <select id="bTime" name="time" class="form-input form-select" required>
+                <option value="">Select time</option>
+                <option value="05:00">5:00 AM</option>
+                <option value="06:00">6:00 AM</option>
+                <option value="07:00">7:00 AM</option>
+                <option value="08:00">8:00 AM</option>
+                <option value="09:00">9:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+                <option value="18:00">6:00 PM</option>
+                <option value="19:00">7:00 PM</option>
+                <option value="20:00">8:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bNotes" class="form-label">Notes / Goals</label>
+            <textarea id="bNotes" name="notes" rows="4" class="form-input form-textarea"
+                      placeholder="Tell us about your fitness goals or any injuries we should know about..."></textarea>
+          </div>
+
+          <button type="submit" id="bookingBtn" class="btn btn--red btn--full btn--lg">
+            Confirm Booking
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<style>
+.booking-row { display:grid; gap:1.25rem; }
+.form-select { appearance:none; -webkit-appearance:none; cursor:pointer; }
+@media(min-width:580px){ .booking-row { grid-template-columns:1fr 1fr; } }
+</style>
+
+<script>
+document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var btn = document.getElementById('bookingBtn');
+  btn.textContent = 'Booking...'; btn.disabled = true;
+  try {
+    var res = await fetch('/api/booking', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name:    document.getElementById('bName').value,
+        email:   document.getElementById('bEmail').value,
+        service: document.getElementById('bService').value,
+        trainer: document.getElementById('bTrainer').value,
+        date:    document.getElementById('bDate').value,
+        time:    document.getElementById('bTime').value,
+        notes:   document.getElementById('bNotes').value,
+      })
+    });
+    var json = await res.json();
+    if(res.ok){ showToast(json.message,'success'); e.target.reset(); }
+    else       { showToast(json.error||'Booking failed','error'); }
+  } catch { showToast('Network error. Please try again.','error'); }
+  finally { btn.textContent='Confirm Booking'; btn.disabled=false; }
+});
+</script>
+{{end}}

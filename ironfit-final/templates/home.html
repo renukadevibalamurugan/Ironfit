@@ -1,0 +1,240 @@
+{{define "content"}}
+<div class="min-h-screen">
+
+  <!-- ── HERO ──────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__bg">
+      <img src="https://images.unsplash.com/photo-1765303191119-89d0221d5c0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1920"
+           alt="Gym hero" class="hero__img" />
+      <div class="hero__overlay-lr"></div>
+      <div class="hero__overlay-dark"></div>
+    </div>
+
+    <div class="container hero__content fade-in-up">
+      <h1 class="hero__title">
+        UNLEASH YOUR<br />
+        <span class="text-gradient neon-text">INNER STRENGTH</span>
+      </h1>
+      <p class="hero__sub">
+        Transform your body and mind with world-class training, cutting-edge
+        equipment, and a community that pushes you to be your best.
+      </p>
+      <div class="hero__ctas">
+        <a href="/signup" class="btn btn--red btn--lg">
+          Start Your Transformation
+          <i data-lucide="arrow-right" class="icon"></i>
+        </a>
+        <a href="/programs" class="btn btn--outline btn--lg">
+          <i data-lucide="play" class="icon"></i>
+          Explore Programs
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-indicator__dot"></div>
+    </div>
+  </section>
+
+  <!-- ── STATS ─────────────────────────────────────────────────── -->
+  <section class="stats-bar">
+    <div class="container stats-bar__grid">
+      <div class="stat">
+        <div class="stat__number">10K+</div>
+        <div class="stat__label">Active Members</div>
+      </div>
+      <div class="stat">
+        <div class="stat__number">50+</div>
+        <div class="stat__label">Expert Trainers</div>
+      </div>
+      <div class="stat">
+        <div class="stat__number">200+</div>
+        <div class="stat__label">Classes Weekly</div>
+      </div>
+      <div class="stat">
+        <div class="stat__number">15+</div>
+        <div class="stat__label">Years Experience</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ──────────────────────────────────────────────── -->
+  <section class="section bg-black">
+    <div class="container">
+      <div class="section__header">
+        <h2>Why Choose <span class="text-red">IRONFIT</span>?</h2>
+        <p>We provide everything you need to achieve your fitness goals</p>
+      </div>
+      <div class="grid grid--4">
+        <div class="card card--dark feature-card">
+          <div class="feature__icon-wrap">
+            <i data-lucide="dumbbell" class="icon icon--lg"></i>
+          </div>
+          <h3 class="card__title">Expert Training</h3>
+          <p class="card__text">Work with certified trainers who understand your goals</p>
+        </div>
+        <div class="card card--dark feature-card">
+          <div class="feature__icon-wrap">
+            <i data-lucide="heart" class="icon icon--lg"></i>
+          </div>
+          <h3 class="card__title">Personalized Plans</h3>
+          <p class="card__text">Custom workout and nutrition plans tailored to you</p>
+        </div>
+        <div class="card card--dark feature-card">
+          <div class="feature__icon-wrap">
+            <i data-lucide="target" class="icon icon--lg"></i>
+          </div>
+          <h3 class="card__title">Goal Tracking</h3>
+          <p class="card__text">Monitor your progress with advanced analytics</p>
+        </div>
+        <div class="card card--dark feature-card">
+          <div class="feature__icon-wrap">
+            <i data-lucide="users" class="icon icon--lg"></i>
+          </div>
+          <h3 class="card__title">Community Support</h3>
+          <p class="card__text">Join a motivating community of fitness enthusiasts</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROGRAMS ───────────────────────────────────────────────── -->
+  <section class="section bg-gradient-dark">
+    <div class="container">
+      <div class="section__header">
+        <h2>Featured <span class="text-red">Programs</span></h2>
+        <p>Choose from our specialized training programs designed by experts</p>
+      </div>
+      <div class="grid grid--4">
+        <a href="/programs" class="program-card">
+          <div class="program-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1772450014622-1c209d012c2e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=600"
+                 alt="Strength Training" class="program-card__img" />
+            <div class="program-card__overlay overlay--red"></div>
+          </div>
+          <div class="program-card__body">
+            <h3>Strength Training</h3>
+            <p>Build muscle and increase power</p>
+            <span class="program-card__cta">
+              Learn More <i data-lucide="arrow-right" class="icon icon--sm"></i>
+            </span>
+          </div>
+        </a>
+        <a href="/programs" class="program-card">
+          <div class="program-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1526676317768-d9b14f15615a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=600"
+                 alt="Cardio & Endurance" class="program-card__img" />
+            <div class="program-card__overlay overlay--blue"></div>
+          </div>
+          <div class="program-card__body">
+            <h3>Cardio &amp; Endurance</h3>
+            <p>Improve stamina and burn fat</p>
+            <span class="program-card__cta">
+              Learn More <i data-lucide="arrow-right" class="icon icon--sm"></i>
+            </span>
+          </div>
+        </a>
+        <a href="/programs" class="program-card">
+          <div class="program-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1612441612875-650a116e922d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=600"
+                 alt="Bodybuilding" class="program-card__img" />
+            <div class="program-card__overlay overlay--purple"></div>
+          </div>
+          <div class="program-card__body">
+            <h3>Bodybuilding</h3>
+            <p>Sculpt your physique to perfection</p>
+            <span class="program-card__cta">
+              Learn More <i data-lucide="arrow-right" class="icon icon--sm"></i>
+            </span>
+          </div>
+        </a>
+        <a href="/programs" class="program-card">
+          <div class="program-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1767611125032-20b291ec1c5e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=600"
+                 alt="Yoga & Wellness" class="program-card__img" />
+            <div class="program-card__overlay overlay--green"></div>
+          </div>
+          <div class="program-card__body">
+            <h3>Yoga &amp; Wellness</h3>
+            <p>Balance body and mind</p>
+            <span class="program-card__cta">
+              Learn More <i data-lucide="arrow-right" class="icon icon--sm"></i>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ───────────────────────────────────────────── -->
+  <section class="section bg-black">
+    <div class="container">
+      <div class="section__header">
+        <h2>Success <span class="text-red">Stories</span></h2>
+        <p>Real transformations from real people</p>
+      </div>
+      <div class="grid grid--3">
+        <div class="card card--dark testimonial-card">
+          <div class="testimonial__header">
+            <img src="https://images.unsplash.com/photo-1758875569071-717cfaa97c4b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=200"
+                 alt="Sarah Johnson" class="testimonial__avatar" />
+            <div>
+              <h4 class="testimonial__name">Sarah Johnson</h4>
+              <p class="testimonial__role">Weight Loss Champion</p>
+            </div>
+          </div>
+          <p class="testimonial__quote">"IRONFIT changed my life! Lost 50 lbs and gained confidence."</p>
+          <div class="testimonial__stat">
+            <i data-lucide="award" class="icon icon--red icon--sm"></i>
+            50 lbs lost
+          </div>
+        </div>
+        <div class="card card--dark testimonial-card">
+          <div class="testimonial__header">
+            <img src="https://images.unsplash.com/photo-1654796997166-44fabb280a06?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=200"
+                 alt="Marcus Davis" class="testimonial__avatar" />
+            <div>
+              <h4 class="testimonial__name">Marcus Davis</h4>
+              <p class="testimonial__role">Bodybuilding Pro</p>
+            </div>
+          </div>
+          <p class="testimonial__quote">"The trainers here are world-class. Best gym I've ever joined."</p>
+          <div class="testimonial__stat">
+            <i data-lucide="award" class="icon icon--red icon--sm"></i>
+            30 lbs muscle gained
+          </div>
+        </div>
+        <div class="card card--dark testimonial-card">
+          <div class="testimonial__header">
+            <img src="https://images.unsplash.com/photo-1645238426817-8c3e7d1396cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=200"
+                 alt="Emily Chen" class="testimonial__avatar" />
+            <div>
+              <h4 class="testimonial__name">Emily Chen</h4>
+              <p class="testimonial__role">Marathon Runner</p>
+            </div>
+          </div>
+          <p class="testimonial__quote">"Achieved my marathon goals with their endurance program!"</p>
+          <div class="testimonial__stat">
+            <i data-lucide="award" class="icon icon--red icon--sm"></i>
+            3:15 marathon time
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ───────────────────────────────────────────────────── -->
+  <section class="section cta-section">
+    <div class="container cta-section__inner">
+      <h2>Ready to Transform Your Life?</h2>
+      <p>Join thousands of members who are achieving their fitness goals every day</p>
+      <a href="/signup" class="btn btn--black btn--lg">
+        Get Started Today
+        <i data-lucide="arrow-right" class="icon"></i>
+      </a>
+    </div>
+  </section>
+
+</div>
+{{end}}

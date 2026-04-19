@@ -1,0 +1,147 @@
+{{define "content"}}
+<div class="min-h-screen pt-nav">
+
+  <section class="section bg-gradient-dark" style="padding-bottom:2rem">
+    <div class="container fade-in-up">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <div>
+          <h1>Your <span class="text-red">Dashboard</span></h1>
+          <p class="text-muted">Track your progress and manage your membership</p>
+        </div>
+        <a href="/booking" class="btn btn--red">
+          <i data-lucide="plus" class="icon"></i> Book Session
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-black" style="padding-top:2rem">
+    <div class="container">
+
+      <!-- Stats row -->
+      <div class="dash-stats">
+        <div class="dash-stat-card">
+          <div class="dash-stat-card__icon"><i data-lucide="dumbbell" class="icon icon--lg icon--red"></i></div>
+          <div class="dash-stat-card__num">24</div>
+          <div class="dash-stat-card__label">Sessions Completed</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-card__icon"><i data-lucide="flame" class="icon icon--lg icon--red"></i></div>
+          <div class="dash-stat-card__num">18,420</div>
+          <div class="dash-stat-card__label">Calories Burned</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-card__icon"><i data-lucide="trending-up" class="icon icon--lg icon--red"></i></div>
+          <div class="dash-stat-card__num">12 lbs</div>
+          <div class="dash-stat-card__label">Weight Lost</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-card__icon"><i data-lucide="calendar" class="icon icon--lg icon--red"></i></div>
+          <div class="dash-stat-card__num">Pro</div>
+          <div class="dash-stat-card__label">Current Plan</div>
+        </div>
+      </div>
+
+      <!-- Main grid -->
+      <div class="dash-grid">
+
+        <!-- Upcoming sessions -->
+        <div class="card card--dark card--padded">
+          <h3 class="card__title mb-4">Upcoming Sessions</h3>
+          <div class="session-list">
+            <div class="session-row">
+              <div class="session-dot"></div>
+              <div class="session-info">
+                <p class="text-white font-semibold">Personal Training</p>
+                <p class="text-muted text-sm">with Marcus Johnson</p>
+              </div>
+              <div class="session-time">
+                <p class="text-white text-sm">Apr 17, 2026</p>
+                <p class="text-muted text-sm">7:00 AM</p>
+              </div>
+            </div>
+            <div class="session-row">
+              <div class="session-dot"></div>
+              <div class="session-info">
+                <p class="text-white font-semibold">HIIT Class</p>
+                <p class="text-muted text-sm">with Sarah Williams</p>
+              </div>
+              <div class="session-time">
+                <p class="text-white text-sm">Apr 19, 2026</p>
+                <p class="text-muted text-sm">9:00 AM</p>
+              </div>
+            </div>
+            <div class="session-row" style="border-bottom:none">
+              <div class="session-dot"></div>
+              <div class="session-info">
+                <p class="text-white font-semibold">Nutrition Consultation</p>
+                <p class="text-muted text-sm">with Dr. Emily Chen</p>
+              </div>
+              <div class="session-time">
+                <p class="text-white text-sm">Apr 22, 2026</p>
+                <p class="text-muted text-sm">2:00 PM</p>
+              </div>
+            </div>
+          </div>
+          <a href="/booking" class="btn btn--outline btn--full" style="margin-top:1.5rem">
+            <i data-lucide="plus" class="icon icon--sm"></i> Add Session
+          </a>
+        </div>
+
+        <!-- Membership + quick actions -->
+        <div style="display:flex;flex-direction:column;gap:1.5rem">
+          <div class="card card--dark card--padded">
+            <h3 class="card__title mb-4">Membership</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+              <span class="text-muted">Current Plan</span>
+              <span class="cert-badge" style="font-size:.85rem;padding:.3rem .9rem">Pro</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:.5rem">
+              <span class="text-muted text-sm">Next billing</span>
+              <span class="text-white text-sm">May 15, 2026</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span class="text-muted text-sm">Amount</span>
+              <span class="text-white text-sm">₹7,999/month</span>
+            </div>
+            <a href="/pricing" class="btn btn--outline btn--full" style="margin-top:1.25rem">Upgrade Plan</a>
+          </div>
+
+          <div class="card card--dark card--padded">
+            <h3 class="card__title mb-4">Quick Actions</h3>
+            <div style="display:flex;flex-direction:column;gap:.75rem">
+              <a href="/programs" class="btn btn--ghost" style="justify-content:flex-start;border:1px solid rgba(255,255,255,.1)">
+                <i data-lucide="dumbbell" class="icon icon--sm icon--red"></i> Browse Programs
+              </a>
+              <a href="/trainers" class="btn btn--ghost" style="justify-content:flex-start;border:1px solid rgba(255,255,255,.1)">
+                <i data-lucide="users" class="icon icon--sm icon--red"></i> View Trainers
+              </a>
+              <a href="/contact" class="btn btn--ghost" style="justify-content:flex-start;border:1px solid rgba(255,255,255,.1)">
+                <i data-lucide="mail" class="icon icon--sm icon--red"></i> Contact Support
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+.dash-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-bottom:2rem; }
+.dash-stat-card { background:linear-gradient(to bottom right,#1a1a1a,#0a0a0a); border:1px solid rgba(255,255,255,.1); border-radius:.5rem; padding:1.25rem 1rem; text-align:center; }
+.dash-stat-card__icon { margin-bottom:.625rem; }
+.dash-stat-card__num { font-size:clamp(1.25rem,3vw,1.75rem); font-weight:700; color:#fff; margin-bottom:.25rem; line-height:1.2; }
+.dash-stat-card__label { color:#8a8a8a; font-size:.8rem; }
+.dash-grid { display:grid; gap:1.5rem; }
+.session-list { display:flex; flex-direction:column; }
+.session-row { display:flex; align-items:center; gap:.875rem; padding:.875rem 0; border-bottom:1px solid rgba(255,255,255,.1); min-width:0; }
+.session-dot { width:.55rem; height:.55rem; border-radius:50%; background:var(--neon-red); flex-shrink:0; }
+.session-info { flex:1; min-width:0; }
+.session-info p { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.session-time { text-align:right; flex-shrink:0; }
+@media(min-width:640px){ .dash-stats { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(min-width:1024px){ .dash-grid { grid-template-columns:3fr 2fr; } }
+</style>
+{{end}}

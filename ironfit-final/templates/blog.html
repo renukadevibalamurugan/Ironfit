@@ -1,0 +1,114 @@
+{{define "content"}}
+<div class="min-h-screen pt-nav">
+
+  <section class="section bg-gradient-dark">
+    <div class="container text-center fade-in-up">
+      <h1>Fitness <span class="text-red">Blog</span></h1>
+      <p class="hero__sub mx-auto" style="max-width:42rem">
+        Expert tips, workout guides, and nutrition advice to fuel your fitness journey
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-black">
+    <div class="container">
+      {{if .Data}}
+        <!-- Dynamic posts from Go backend (populated via template data) -->
+        <div class="grid grid--3" id="postsGrid">
+          {{range .Data}}
+          <a href="/blog/{{.ID}}" class="card card--dark blog-card fade-in-up">
+            <div class="blog-card__img-wrap">
+              <img src="{{.ImageURL}}" alt="{{.Title}}" />
+            </div>
+            <div class="blog-card__body">
+              <span class="blog-card__tag">{{.Category}}</span>
+              <h3>{{.Title}}</h3>
+              <p class="text-muted">{{.Excerpt}}</p>
+              <div class="blog-card__meta">
+                <span><i data-lucide="user" class="icon icon--sm"></i> {{.Author}}</span>
+                <span><i data-lucide="calendar" class="icon icon--sm"></i> {{.Date}}</span>
+              </div>
+            </div>
+          </a>
+          {{end}}
+        </div>
+      {{else}}
+        <!-- Fallback static posts while DB is being wired up -->
+        <div class="grid grid--3">
+
+          <a href="/blog/1" class="card card--dark blog-card fade-in-up">
+            <div class="blog-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1517963628607-235ccdd5476c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=600" alt="Muscle Building" />
+            </div>
+            <div class="blog-card__body">
+              <span class="blog-card__tag">Strength</span>
+              <h3>The Ultimate Guide to Building Muscle</h3>
+              <p class="text-muted">Everything you need to know about progressive overload and hypertrophy training.</p>
+              <div class="blog-card__meta">
+                <span><i data-lucide="user" class="icon icon--sm"></i> Marcus Johnson</span>
+                <span><i data-lucide="calendar" class="icon icon--sm"></i> Apr 10, 2026</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="/blog/2" class="card card--dark blog-card fade-in-up">
+            <div class="blog-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1761971974992-6df33df97c3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=600" alt="Cardio Guide" />
+            </div>
+            <div class="blog-card__body">
+              <span class="blog-card__tag">Cardio</span>
+              <h3>HIIT vs Steady-State Cardio: Which Is Better?</h3>
+              <p class="text-muted">A deep dive into the science of fat loss and which cardio method suits your goals.</p>
+              <div class="blog-card__meta">
+                <span><i data-lucide="user" class="icon icon--sm"></i> Sarah Williams</span>
+                <span><i data-lucide="calendar" class="icon icon--sm"></i> Apr 5, 2026</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="/blog/3" class="card card--dark blog-card fade-in-up">
+            <div class="blog-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1639414302834-0fb9f594c2a0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=600" alt="Nutrition Guide" />
+            </div>
+            <div class="blog-card__body">
+              <span class="blog-card__tag">Nutrition</span>
+              <h3>Nutrition Fundamentals for Peak Performance</h3>
+              <p class="text-muted">Macros, meal timing, and supplement basics explained by our nutrition expert.</p>
+              <div class="blog-card__meta">
+                <span><i data-lucide="user" class="icon icon--sm"></i> Dr. Emily Chen</span>
+                <span><i data-lucide="calendar" class="icon icon--sm"></i> Mar 28, 2026</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      {{end}}
+    </div>
+  </section>
+
+</div>
+
+<style>
+.blog-card { display:flex; flex-direction:column; overflow:hidden; text-decoration:none; transition:transform .3s; }
+.blog-card:hover { transform:translateY(-4px); }
+.blog-card__img-wrap { aspect-ratio:16/9; overflow:hidden; flex-shrink:0; }
+.blog-card__img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .5s; display:block; }
+.blog-card:hover .blog-card__img-wrap img { transform:scale(1.05); }
+.blog-card__body { padding:1.25rem; flex:1; display:flex; flex-direction:column; gap:.5rem; }
+.blog-card__tag {
+  display:inline-block; font-size:.7rem; font-weight:700;
+  padding:.2rem .625rem; background:rgba(255,0,64,.12);
+  color:var(--neon-red); border-radius:.25rem;
+  text-transform:uppercase; letter-spacing:.04em;
+  align-self:flex-start;
+}
+.blog-card__body h3 { color:#fff; font-size:1rem; font-weight:700; line-height:1.4; margin:0; }
+.blog-card__body .text-muted { font-size:.875rem; line-height:1.55; flex:1; }
+.blog-card__meta {
+  display:flex; gap:1rem; flex-wrap:wrap;
+  font-size:.775rem; color:#6b7280;
+  margin-top:.25rem;
+}
+.blog-card__meta span { display:flex; align-items:center; gap:.3rem; }
+</style>
+{{end}}

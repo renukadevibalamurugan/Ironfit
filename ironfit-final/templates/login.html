@@ -1,0 +1,81 @@
+{{define "content"}}
+<div class="min-h-screen pt-nav auth-page">
+  <div class="auth-wrap fade-in-up">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <i data-lucide="dumbbell" class="icon icon--red icon--xl"></i>
+      <span>IRON<span class="text-red">FIT</span></span>
+    </div>
+    <h1 class="auth-title">Welcome Back</h1>
+    <p class="auth-sub">Sign in to continue your fitness journey</p>
+
+    <!-- Form card -->
+    <div class="card card--dark card--padded">
+      <form id="loginForm" class="form-stack" novalidate>
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <i data-lucide="mail" class="icon icon--red icon--sm"></i> Email Address
+          </label>
+          <input id="email" name="email" type="email" class="form-input"
+                 placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <i data-lucide="lock" class="icon icon--red icon--sm"></i> Password
+          </label>
+          <input id="password" name="password" type="password" class="form-input"
+                 placeholder="••••••••" required />
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn--red btn--full btn--lg">
+          Sign In
+        </button>
+      </form>
+      <p class="auth-footer">
+        Don't have an account?
+        <a href="/signup" class="text-red font-semibold">Sign up</a>
+      </p>
+    </div>
+
+    <!-- Demo note -->
+    <div class="card card--dark" style="padding:1rem; text-align:center; margin-top:.75rem;">
+      <p class="text-muted text-sm">
+        <strong class="text-white">Demo:</strong> Create a new account or use your own credentials
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  btn.textContent = 'Signing In...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email:    document.getElementById('email').value,
+        password: document.getElementById('password').value,
+      }),
+    });
+    const json = await res.json();
+    if (res.ok) {
+      showToast('Welcome back!', 'success');
+      setTimeout(() => { window.location.href = json.redirect || '/dashboard'; }, 800);
+    } else {
+      showToast(json.error || 'Invalid email or password', 'error');
+    }
+  } catch {
+    showToast('Network error. Please try again.', 'error');
+  } finally {
+    btn.textContent = 'Sign In';
+    btn.disabled = false;
+  }
+});
+</script>
+{{end}}

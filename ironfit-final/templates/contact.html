@@ -1,0 +1,154 @@
+{{define "content"}}
+<div class="min-h-screen pt-nav">
+
+  <!-- Hero -->
+  <section class="section bg-gradient-dark">
+    <div class="container text-center fade-in-up">
+      <h1>Get in <span class="text-red">Touch</span></h1>
+      <p class="hero__sub mx-auto" style="max-width:42rem">
+        Have questions? We'd love to hear from you. Send us a message and
+        we'll respond as soon as possible.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section bg-black">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Form -->
+        <div class="card card--dark fade-in-left" style="padding:1.5rem">
+          <h2 class="card__title mb-6">Send us a Message</h2>
+          <form id="contactForm" class="form-stack" novalidate>
+            <div class="form-group">
+              <label for="name" class="form-label">Your Name *</label>
+              <input id="name" name="name" type="text" class="form-input"
+                     placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address *</label>
+              <input id="email" name="email" type="email" class="form-input"
+                     placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject</label>
+              <input id="subject" name="subject" type="text" class="form-input"
+                     placeholder="What's this about?" />
+            </div>
+            <div class="form-group">
+              <label for="message" class="form-label">Message *</label>
+              <textarea id="message" name="message" rows="6" class="form-input form-textarea"
+                        placeholder="Tell us more..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--red btn--full btn--lg" id="contactBtn">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Info cards -->
+        <div class="contact-info fade-in-right">
+          <div>
+            <h2 class="card__title mb-2">Contact Information</h2>
+            <p class="text-muted mb-8">
+              Visit us, call us, or send us a message. We're here to help you
+              on your fitness journey.
+            </p>
+          </div>
+
+          <div class="card card--dark" style="padding:1.25rem">
+            <div class="info-row">
+              <div class="info-icon"><i data-lucide="map-pin" class="icon icon--red"></i></div>
+              <div style="min-width:0">
+                <p class="info-title">Visit Us</p>
+                <p class="text-muted text-sm" style="line-height:1.6">123 Fitness Avenue<br/>Gym City, GC 12345<br/>United States</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--dark" style="padding:1.25rem">
+            <div class="info-row">
+              <div class="info-icon"><i data-lucide="phone" class="icon icon--red"></i></div>
+              <div style="min-width:0">
+                <p class="info-title">Call Us</p>
+                <p class="text-muted text-sm" style="line-height:1.6">Main: (555) 123-4567<br/>Support: (555) 123-4568</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--dark" style="padding:1.25rem">
+            <div class="info-row">
+              <div class="info-icon"><i data-lucide="mail" class="icon icon--red"></i></div>
+              <div style="min-width:0">
+                <p class="info-title">Email Us</p>
+                <p class="text-muted text-sm" style="line-height:1.6">info@ironfit.com<br/>support@ironfit.com</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--dark" style="padding:1.25rem">
+            <div class="info-row">
+              <div class="info-icon"><i data-lucide="clock" class="icon icon--red"></i></div>
+              <div style="min-width:0">
+                <p class="info-title">Opening Hours</p>
+                <p class="text-muted text-sm" style="line-height:1.7">
+                  Mon–Fri: 5:00 AM – 11:00 PM<br/>
+                  Sat–Sun: 6:00 AM – 10:00 PM<br/>
+                  <span class="text-red">24/7 for Pro &amp; Elite members</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map placeholder -->
+          <div class="card card--dark card--padded">
+            <div class="map-placeholder">
+              <i data-lucide="map-pin" class="icon icon--xl"></i>
+              <p class="text-white font-semibold">Map Integration</p>
+              <p class="text-muted text-sm">Connect Google Maps API for interactive location</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('contactBtn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  const data = {
+    name:    document.getElementById('name').value,
+    email:   document.getElementById('email').value,
+    subject: document.getElementById('subject').value,
+    message: document.getElementById('message').value,
+  };
+
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const json = await res.json();
+    if (res.ok) {
+      showToast(json.message, 'success');
+      e.target.reset();
+    } else {
+      showToast(json.error || 'Failed to send message', 'error');
+    }
+  } catch {
+    showToast('Network error. Please try again.', 'error');
+  } finally {
+    btn.textContent = 'Send Message';
+    btn.disabled = false;
+  }
+});
+</script>
+{{end}}
